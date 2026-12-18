@@ -1,0 +1,3 @@
+Build dashboards and reporting pipelines for business analytics. Automate data validation and forecasting.
+Required: Python, SQL
+Preferred: Tableau, Excel

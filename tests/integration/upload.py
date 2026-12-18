@@ -1,0 +1,43 @@
+from playwright.sync_api import sync_playwright
+import os
+
+with sync_playwright() as play:
+    b = play.chromium.launch(args=["--no-sandbox"])
+    t = b.new_page(viewport={"width": 1280, "height": 900})
+    t.set_default_timeout(20000)
+    t.on("dialog", lambda dialog: dialog.accept())
+    t.goto(os.getenv("MERIDIAN_TEST_URL", "http://127.0.0.1:8000"))
+
+    def click(x):
+        t.get_by_role("button", name=x, exact=True).click()
+        t.wait_for_timeout(360)
+
+    t.get_by_text("Start screening").click()
+    click("Continue")
+    t.get_by_role("alert").wait_for()
+    t.get_by_label("Role template").select_option(label="Analytics Engineer")
+    t.get_by_text("Mentions:", exact=False).wait_for()
+    click("Continue")
+    files = t.locator("input[type=file]")
+    files.set_input_files(["sample_data/Alex.pdf", "sample_data/Sam.docx"])
+    t.get_by_text("Alex.pdf", exact=True).wait_for()
+    click("Remove Alex.pdf")
+    files.set_input_files("sample_data/Taylor.pdf")
+    click("Extract & review")
+    t.get_by_text("2 resumes", exact=False).wait_for()
+    click("Analyze resumes")
+    t.get_by_text("Sam Demo", exact=True).wait_for()
+    print("Template + file upload OK")
+    t.get_by_text("Sam Demo", exact=True).first.click()
+    click("Delete profile")
+    t.get_by_text("All screenings").wait_for()
+    t.get_by_role("button", name="Delete screening").click()
+    t.get_by_text("No screenings found.").wait_for()
+    print("Deleted profile & screening")
+    t.set_viewport_size({"width": 375, "height": 812})
+    click("Open menu")
+    t.get_by_text("New screening", exact=True).first.click()
+    t.get_by_placeholder("Search 62 templates…").wait_for()
+    assert t.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print("mobile menu & form OK")
+    b.close()

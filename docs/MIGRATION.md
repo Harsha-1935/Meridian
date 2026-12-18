@@ -1,0 +1,3 @@
+1. Keep modules/, sample_data/, jobs.json and the compatibility Streamlit entry point. Parameterize skill dictionaries without mutating shared defaults. Freeze input/output parity in regression tests.
+2. Introduce FastAPI, protected tenant-scoped SQLAlchemy aggregates, synchronous bounded processing in worker threads and private authentication. Reuse extraction, scoring, rank and export helpers.
+3. Build React pages against the real API. Test with synthetic data in Chromium and in API/component tests. Ship one Docker web service serving static assets and API. No automatic database import from unscoped legacy storage.

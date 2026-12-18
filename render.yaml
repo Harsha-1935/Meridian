@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: meridian-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: false

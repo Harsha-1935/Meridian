@@ -1,0 +1,18 @@
+{
+  "Programming": "Python Java C C++ JavaScript TypeScript PHP Go R",
+  "AI": "Machine_Learning Deep_Learning NLP Computer_Vision TensorFlow PyTorch Scikit-learn",
+  "Analytics": "SQL Excel Power_BI Tableau Pandas NumPy Statistics",
+  "Database": "MySQL PostgreSQL SQLite MongoDB Oracle",
+  "Web": "HTML CSS React Node.js Django Flask FastAPI",
+  "DevOps": "AWS Azure Docker Kubernetes Git GitHub Linux CI/CD",
+  "Other": "Cybersecurity Agile Software_Testing Data_Structures Algorithms",
+  "Soft": "Communication Leadership Teamwork Problem_Solving Collaboration",
+  "Professional": "Accounting Android CRM Copywriting Dart Figma Financial_Modeling Flutter Google_Analytics Graphic_Design Kotlin Networking Photoshop Product_Management Project_Management Prototyping Recruitment Research SEO Sales Scrum Selenium Supply_Chain Swift Tally Terraform Troubleshooting iOS",
+  "Data Engineering": "Apache_Spark Apache_Kafka Airflow dbt Snowflake BigQuery ETL Hadoop Redis",
+  "Languages": "Rust Scala C# Ruby Bash MATLAB",
+  "Frameworks": "Spring_Boot Angular Vue.js Next.js Express.js Laravel .NET GraphQL REST_API",
+  "Infrastructure": "GCP Ansible Jenkins GitLab Prometheus Grafana Nginx",
+  "Applied AI": "LLM RAG Hugging_Face LangChain OpenCV Keras XGBoost",
+  "Testing": "Pytest Playwright Cypress JUnit Postman",
+  "Product": "Jira Confluence Kanban UX_Research"
+}
